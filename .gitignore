@@ -1,0 +1,10 @@
+.gradle/
+.gradle-home/
+.intellijPlatform/
+build/
+out/
+.idea/
+.DS_Store
+*.iml
+*.log
+*.hprof
