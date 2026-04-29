@@ -1,0 +1,67 @@
+<idea-plugin>
+    <id>com.kniok.comment-master</id>
+    <name>Comment Master</name>
+    <vendor email="dev@example.com">kniok</vendor>
+
+    <description><![CDATA[
+        将 TXT 文件导入为可分页的代码注释块，并在 IDE 全局缓存中保存 TXT 内容、阅读进度、分页配置和老板键设置。
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="com.kniok.commentmaster.state.CommentMasterApplicationService"/>
+        <projectService serviceImplementation="com.kniok.commentmaster.state.CommentMasterProjectService"/>
+        <postStartupActivity implementation="com.kniok.commentmaster.startup.CommentMasterStartupActivity"/>
+        <applicationConfigurable
+                parentId="tools"
+                instance="com.kniok.commentmaster.settings.CommentMasterConfigurable"
+                id="com.kniok.commentmaster.settings"
+                displayName="Comment Master"/>
+        <notificationGroup id="Comment Master" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <group id="CommentMaster.EditorPopupGroup"
+               text="注释大师"
+               popup="true">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </group>
+
+        <action id="CommentMaster.ImportTxt"
+                class="com.kniok.commentmaster.actions.ImportTxtAction"
+                text="导入 TXT 分页注释"
+                description="将 TXT 文件导入为可分页的代码注释">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <add-to-group group-id="CommentMaster.EditorPopupGroup" anchor="last"/>
+        </action>
+
+        <action id="CommentMaster.EnterReadingMode"
+                class="com.kniok.commentmaster.actions.EnterReadingModeAction"
+                text="进入 TXT 注释阅读模式"
+                description="从光标所在的 TXT 注释块开始阅读">
+            <add-to-group group-id="CommentMaster.EditorPopupGroup" anchor="last"/>
+        </action>
+
+        <action id="CommentMaster.JumpToChapter"
+                class="com.kniok.commentmaster.actions.JumpToChapterAction"
+                text="跳转到 TXT 章节..."
+                description="从光标所在的 TXT 注释块跳转到指定章节">
+            <add-to-group group-id="CommentMaster.EditorPopupGroup" anchor="last"/>
+        </action>
+
+        <action id="CommentMaster.ToggleAutoPage"
+                class="com.kniok.commentmaster.actions.ToggleAutoPageAction"
+                text="开启 TXT 自动翻页"
+                description="按设置的开关和间隔自动翻到下一页">
+            <add-to-group group-id="CommentMaster.EditorPopupGroup" anchor="last"/>
+        </action>
+
+        <action id="CommentMaster.ExitReadingMode"
+                class="com.kniok.commentmaster.actions.ExitReadingModeAction"
+                text="退出 TXT 注释阅读模式"
+                description="退出 TXT 注释阅读模式">
+            <add-to-group group-id="CommentMaster.EditorPopupGroup" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
