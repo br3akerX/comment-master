@@ -1,18 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
-/**
- *
-/* COMMENT_MASTER_START docId=txt-adf94942c5209781dda5dd33 blockId=block-a000bc98-327e-4d7e-81c2-69495de442dc page=9/75479 offset=40
- * file=《修罗天帝》（校对版全本）作者：实验小白鼠.txt
- * COMMENT_MASTER_CONTENT
- * ����Ů������Į�����������ͷŵ�����Խ��Խǿ���·�һ����ʯ����
- * ���������������ϡ�
- * �������ٽ�İٽ��ٽ���ٽ��
- * ������������վ�ţ���ǿ���ţ��۾�ֱֱ������ǰ�ĳ��ϣ������˰ٽ�
- * ��ѹ����ȫ���������忪ʼ������˫�ۿ�ʼ���죬��������Ⱥ����Ѫ��
- * COMMENT_MASTER_END */
- */
-
 plugins {
     kotlin("jvm") version "2.3.10"
     id("org.jetbrains.intellij.platform") version "2.14.0"
